@@ -1,0 +1,91 @@
+#How should this package be built
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "image-captioning"  #Package name on PyPI.
+version = "0.1.0"
+description = "BLIP/BLIP-2 image captioning - upload an image and get an AI-generated caption"
+readme = "README.md"   #Tells PyPI to use your README as package documentation.
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Chamika Anuruddha", email = "anuruddhaedcd@gmail.com" }
+]
+keywords = ["image-captioning", "blip", "computer-vision", "deep-learning", "transformers"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+#Runtime dependencies
+dependencies = [
+    "torch>=2.0.0",
+    "torchvision>=0.15.0",
+    "transformers>=4.35.0",
+    "Pillow>=9.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "gradio>=4.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+#Extra dependency groups
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "types-Pillow"
+]
+
+[project.urls]
+Homepage = "https://github.com/Chamika-Dilshan-Anuruddha/blip-image-captioning"
+Documentation = "https://github.com/Chamika-Dilshan-Anuruddha/blip-image-captioning#readme"
+Repository = "https://github.com/Chamika-Dilshan-Anuruddha/blip-image-captioning"
+Issues = "https://github.com/Chamika-Dilshan-Anuruddha/blip-image-captioning/issues"
+
+[project.scripts]
+caption-batch = "scripts.batch_caption:main"   #Means users can run: caption-batch in CLI
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/image_captioning"]  #where your package code exists.
+
+
+#Below ones are optional if use ruff,pytest and mypy
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = false
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short --cov=src/image_captioning --cov-report=term-missing"
+
+[tool.convrage.run]
+source = ["src/image_captioning"]
+omit = ["*/tests/*"]
+
+#MyPy is a static type checker for Python.
+#Ruff is a very fast Python linter and code checker.
