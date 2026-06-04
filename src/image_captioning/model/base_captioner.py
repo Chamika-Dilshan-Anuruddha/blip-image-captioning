@@ -4,7 +4,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from pathlib import Path
 from PIL import Image
-from image_captioning.utils.logger import get_logger
+from image_captioning.utils import get_logger
 
 logger = get_logger(__name__)
 

@@ -8,7 +8,6 @@ from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
-
     # This will reads .env file key values.
     # Ex: Anywhere in the project, 
     # from image_captioning.config.settings import settings
@@ -31,7 +30,8 @@ class Settings(BaseSettings):
     )
 
     blip2_model_id: str = Field(
-        default="Salesforce/blip2-opt-2.7b",
+        #default="Salesforce/blip2-opt-2.7b",
+        default="Salesforce/blip-image-captioning-large",
         description="HuggingFace model hub ID for BLIP-2"
     )
 

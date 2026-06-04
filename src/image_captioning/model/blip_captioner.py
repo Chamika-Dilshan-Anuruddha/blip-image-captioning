@@ -6,28 +6,26 @@ import torch
 from PIL import Image
 from transformers import BlipForConditionalGeneration, BlipProcessor
 # BlipProcessor --> Converts images into tensors ,  BlipForConditionalGeneration --> the model Generates captions.
-from image_captioning.config.settings import settings
-from image_captioning.model.base_captioner import BaseCaptioner
-from image_captioning.pipeline import Postprocessor
-from image_captioning.pipeline import Preprocessor
-from image_captioning.utils.logger import get_logger
+from image_captioning.config import settings
+from image_captioning.model import BaseCaptioner
+from image_captioning.pipeline import PostProcessor
+from image_captioning.pipeline import PreProcessor
+from image_captioning.utils import get_logger
 
 logger = get_logger(__name__)
 
 class BLIPCaptioner(BaseCaptioner):
 
     def __init__(self,model_id: str | None = None,device: str | None = None):
-
         super().__init__(device=device)
         self.model_id = model_id or settings.blip_model_id
         self._processor : BlipProcessor | None = None
         self._model : BlipForConditionalGeneration | None = None
-        self._preprocessor = Preprocessor()
-        self._postprocessor = Postprocessor()
+        self._preprocessor = PreProcessor()
+        self._postprocessor = PostProcessor()
 
     
     def load_model(self):
-
         logger.info("Loading BLIP model: %s", self.model_id)
         self._processor = BlipProcessor.from_pretrained(self.model_id)
         self._model = BlipForConditionalGeneration.from_pretrained(
@@ -40,7 +38,6 @@ class BLIPCaptioner(BaseCaptioner):
 
     
     def generate_caption(self,image:Image.Image) -> str:
-
         self._ensure_loaded()
         image_rgb = self._preprocessor.prepare(image) # Resize, Convert RGB, Pad,....
         inputs = self._processor(
@@ -69,9 +66,7 @@ class BLIPCaptioner(BaseCaptioner):
     
 
     def caption_batch(self,images: list[Image.Image]) -> list[str]:
-
         self._ensure_loaded()
-
         prepared = [self._preprocessor.prepare(img) for img in images]
         inputs = self._processor(
             images=prepared,
