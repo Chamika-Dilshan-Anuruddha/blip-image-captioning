@@ -43,10 +43,10 @@ def build_advanced_settings() -> tuple[gr.Slider, gr.Slider, gr.Checkbox]:
     """ Creates advanced settings inside an accordion. """
     with gr.Accordion("Advanced settings", open=False):
         max_tokens = gr.Slider(
-            minimum=10,
-            maximum=150,
-            value=50,
-            step=5,
+            minimum=5,
+            maximum=15,
+            value=10,
+            step=1,
             label="Max new tokens",
             info="Controls caption length."
         )

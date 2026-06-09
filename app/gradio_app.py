@@ -14,7 +14,7 @@ from app.components import (
 )
 
 from image_captioning.config import settings
-from image_captioning.model import BLIPCaptioner
+from image_captioning.model import BLIPCaptioner,BLIP2Captioner
 from image_captioning.pipeline import PostProcessor
 from image_captioning.utils import get_logger
 
@@ -30,7 +30,7 @@ def _get_captioner(model_name: str):
         if model_name == "blip":
             _captioners[model_name] = BLIPCaptioner()
         elif model_name == "blip2":
-            _captioners[model_name] = BLIPCaptioner()
+            _captioners[model_name] = BLIP2Captioner()
         else:
             raise ValueError(f"Unknown model: {model_name!r}")
     return _captioners[model_name]
@@ -57,7 +57,7 @@ def predict( image: Image.Image | None, model_name: str, max_tokens: int, num_be
 
 # ______________________ Gradio Interface _____________________________
 
-def buld_app() -> gr.Blocks:
+def build_app() -> gr.Blocks:
     # This is the root UI container.
     with gr.Blocks(title="Image Captioning") as demo:
         build_header(
@@ -71,15 +71,15 @@ def buld_app() -> gr.Blocks:
         with gr.Row():
             with gr.Column(scale=1):
                 image_input = build_image_input()
+                
+            with gr.Column(scale=1):
+                caption_output = build_caption_output()
                 model_selector = build_model_selector(
                     choices=["blip", "blip2"],
                     default=settings.model_name
                 )
                 max_tokens, num_beams, strip_prefix = build_advanced_settings()
                 submit_btn = gr.Button("Generate Caption", variant="primary")
-
-            with gr.Column(scale=1):
-                caption_output = build_caption_output()
                 gr.Markdown("### How it works")
                 gr.Markdown(
                     "- **BLIP** -- fast, great for everyday photos.\n"
@@ -106,7 +106,7 @@ def buld_app() -> gr.Blocks:
 # ______________________ Entry point _____________________________
 
 if __name__ == "__main__":
-    app = buld_app()
+    app = build_app()
     app.launch(
         server_port=settings.gradio_server_port,
         share=settings.gradio_share,

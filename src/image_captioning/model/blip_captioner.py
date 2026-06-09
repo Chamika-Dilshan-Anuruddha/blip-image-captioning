@@ -10,7 +10,7 @@ from image_captioning.config import settings
 from image_captioning.model import BaseCaptioner
 from image_captioning.pipeline import PostProcessor
 from image_captioning.pipeline import PreProcessor
-from image_captioning.utils import get_logger
+from image_captioning.utils import get_logger, get_device
 
 logger = get_logger(__name__)
 

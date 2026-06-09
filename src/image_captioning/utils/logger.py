@@ -23,6 +23,8 @@ def get_logger(name: str) -> logging.Logger:
     if logger.handlers:
         return logger
     
+    logger.setLevel(level)
+    
     # Send logs to terminal (console).
     handler = logging.StreamHandler(sys.stdout)
     # Set log level

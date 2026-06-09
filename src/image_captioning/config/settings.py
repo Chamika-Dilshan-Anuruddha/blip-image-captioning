@@ -11,7 +11,9 @@ class Settings(BaseSettings):
     # This will reads .env file key values.
     # Ex: Anywhere in the project, 
     # from image_captioning.config.settings import settings
-    # print(settings.model_name) --> blip (if .env has MODEL_NAME=blip2)
+    # print(settings.model_name) --> blip2 (if .env has MODEL_NAME=blip2)
+    # That mens settings values will override by .env values (.env values win)
+    # Pydantic automatically maps 'MODEL_NAME' in .env --> 'model_name' in settings.py
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
@@ -30,8 +32,7 @@ class Settings(BaseSettings):
     )
 
     blip2_model_id: str = Field(
-        #default="Salesforce/blip2-opt-2.7b",
-        default="Salesforce/blip-image-captioning-large",
+        default="Salesforce/blip2-opt-2.7b",
         description="HuggingFace model hub ID for BLIP-2"
     )
 
@@ -47,17 +48,17 @@ class Settings(BaseSettings):
 
     image_min_size: int = Field(
         default=224,
-        description="Minium width or height (pixels) before padding"
+        description="Minimum width or height (pixels) before padding"
     )
 
     max_new_tokens: int = Field(
-        default=50,
+        default=10,
         description="Maximum number of tokens to generate for a caption"
     )
 
     num_beams: int = Field(
         default=4,
-        description="Beam search width - heigher = better quality but slower"
+        description="Beam search width - higher = better quality but slower"
     )
 
     min_length: int = Field(
@@ -67,7 +68,7 @@ class Settings(BaseSettings):
 
     repetition_penalty: float = Field(
         default=1.5,
-        description="Panalise repeated n-grams in generated captions"
+        description="Penalise repeated n-grams in generated captions"
     )
 
     gradio_server_port: int = Field(
@@ -82,10 +83,10 @@ class Settings(BaseSettings):
     
     gradio_theme: str = Field(
         default="soft",
-        description="Gradio built-in there name"
+        description="Gradio built-in theme name"
     )
 
-    log_level: str= Field(
+    log_level: str = Field(
         default="INFO",
         description= "Python logging level"
     )
